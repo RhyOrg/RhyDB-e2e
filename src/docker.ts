@@ -36,6 +36,7 @@ export function dockerComposeUp(testSet: TestSet) {
         `--project-name=${projectName}`,
         '--progress=plain',
         'up',
+        '--pull=always',
         '--quiet-pull',
         '--detach',
         '--wait',
