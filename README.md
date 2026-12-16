@@ -39,6 +39,8 @@ This repository contains end-to-end tests for the LAPIS API backed by RhyDB (for
 
 Also, tests can be rerun without restarting all containers by calling `npm run testRunner` after `npm run dockerUp` directly.
 
+All containers carry the `rhydb-e2e` label. `npm run dockerDown` and `npm run dockerUp` take down every project with such containers, including leftovers from cancelled runs or removed test sets.
+
 ## Configuration
 
 Modify the `database_config.yaml`, `reference_genomes.json`, and any other configuration files in the `testsets` directory according to your test requirements.
@@ -71,8 +73,6 @@ To add a new test set:
 The test runner will automatically detect and run tests for all test sets in the `/testsets/` directory.
 
 If the added queries contain test, whose expectedResponse-body is a `sql:` statement, the test files need to be generated before running `npm test` by running `npm run generate`.
-
-Before changing the `/testsets/` directory, always call `npm run dockerDown`. After modifying the directory this command might fail to take down all currently running containers, and they need to be stopped manually.
 
 ## Notes
 

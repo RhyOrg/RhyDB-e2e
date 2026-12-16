@@ -6,6 +6,7 @@ import path from 'path';
 import fs from 'fs';
 
 const PROJECT_PREFIX = 'rhydb-e2e-';
+const CONTAINER_LABEL = 'rhydb-e2e';
 const LOG_DIR = 'logs';
 
 const execAsync = promisify(exec);
@@ -43,10 +44,31 @@ export function dockerComposeUp(testSet: TestSet) {
     ]);
 }
 
-export function dockerComposeDown(testSet: TestSet) {
-    const projectName = getDockerComposeProjectName(testSet);
-
-    return execute(['docker', 'compose', `--project-name=${projectName}`, '--progress=plain', 'down']);
+/**
+ * Takes down every docker compose project with containers labelled by this repository,
+ * including leftovers from cancelled runs or from test sets that no longer exist.
+ */
+export async function dockerComposeDownAllProjects() {
+    const { stdout } = await execute([
+        'docker',
+        'ps',
+        '--all',
+        `--filter=label=${CONTAINER_LABEL}`,
+        `--format='{{.Label "com.docker.compose.project"}}'`,
+    ]);
+    const projectNames = [
+        ...new Set(
+            stdout
+                .toString()
+                .split('\n')
+                .filter((name: string) => name.trim() !== ''),
+        ),
+    ];
+    await Promise.all(
+        projectNames.map((projectName) =>
+            execute(['docker', 'compose', `--project-name=${projectName}`, '--progress=plain', 'down']),
+        ),
+    );
 }
 
 export async function dockerComposeLogs(testSet: TestSet) {
