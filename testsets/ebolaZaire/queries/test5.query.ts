@@ -18,9 +18,9 @@ const test: TestCase = {
     expectedResponse: {
         type: 'SQLResult',
         sql:
-            'select metadata.accession as accession,\n' +
-            'metadata.accessionVersion as accessionVersion\n' +
-            "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where metadata.geoLocCountry = 'USA' order by accessionVersion",
+            'select accession as accession,\n' +
+            'accessionVersion as accessionVersion\n' +
+            "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where geoLocCountry = 'USA' order by accessionVersion",
     },
 };
 export default test;

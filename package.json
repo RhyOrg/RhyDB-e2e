@@ -17,10 +17,10 @@
     },
     "type": "module",
     "devDependencies": {
+        "@duckdb/node-api": "1.4.4-r.4",
         "@mongodb-js/zstd": "^7.0.1",
         "@types/node": "^26.6.12",
         "@vitest/ui": "^5.1.2",
-        "duckdb": "^1.4.4",
         "prettier": "^3.10.2",
         "tsx": "^4.23.16",
         "typescript": "^7.0.2",

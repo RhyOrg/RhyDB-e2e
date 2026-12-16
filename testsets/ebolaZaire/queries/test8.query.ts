@@ -18,8 +18,8 @@ const test: TestCase = {
     expectedResponse: {
         type: 'SQLResult',
         sql:
-            'select metadata.geoLocCountry as geoLocCountry, COUNT(*) as count\n' +
-            "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where metadata.authors LIKE 'A%' group by all order by geoLocCountry",
+            'select geoLocCountry as geoLocCountry, COUNT(*) as count\n' +
+            "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where authors LIKE 'A%' group by all order by geoLocCountry",
     },
 };
 export default test;
