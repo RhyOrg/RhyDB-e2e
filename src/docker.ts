@@ -21,8 +21,8 @@ export function dockerComposeUp(testSet: TestSet) {
     fs.mkdirSync(outputDir);
 
     const dockerComposeEnv = [
-        'LAPIS_TAG=latest',
-        'RHYDB_TAG=latest',
+        `LAPIS_TAG=${process.env.LAPIS_TAG ?? 'latest'}`,
+        `RHYDB_TAG=${process.env.RHYDB_TAG ?? 'latest'}`,
         `LAPIS_PORT=${testSet.lapisPort}`,
         `RHYDB_PORT=${testSet.rhydbPort}`,
         `TESTSET_DATA_FOLDER=${dataDir}`,
