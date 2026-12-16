@@ -69,3 +69,33 @@ export function getAbsoluteFileResultFromSQLResult(result: SQLResult, testCaseFi
         decompressFile: result.compress,
     };
 }
+
+export function getAbsoluteFileResult(testCaseWrapper: ValidTestCase, queriesDirectory: string): AbsoluteFileResult {
+    const expectedResponse = testCaseWrapper.testCase.expectedResponse;
+    switch (expectedResponse.type) {
+        case 'RelativeFileResult':
+            return {
+                type: 'AbsoluteFileResult',
+                absoluteFilePath: path.join(queriesDirectory, expectedResponse.relativeFilePath),
+                fileFormat: 'json',
+                decompressFile: expectedResponse.decompressFile,
+            };
+        case 'SQLResult':
+            return getAbsoluteFileResultFromSQLResult(expectedResponse, testCaseWrapper.testCaseFileName);
+        case 'AbsoluteFileResult':
+            return expectedResponse;
+    }
+}
+
+export function assertResultFilesExist(testSets: TestSet[]) {
+    const missingFiles = testSets.flatMap((testSet) =>
+        testSet.testCases
+            .map((testCase) => getAbsoluteFileResult(testCase, path.join(testSet.path, 'queries')).absoluteFilePath)
+            .filter((filePath) => !fs.existsSync(filePath)),
+    );
+    if (missingFiles.length > 0) {
+        throw new Error(
+            `Missing expected result files (for SQL results, run \`npm run generate\`):\n${missingFiles.join('\n')}`,
+        );
+    }
+}

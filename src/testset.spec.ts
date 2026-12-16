@@ -3,13 +3,14 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { decompress } from '@mongodb-js/zstd';
 import { AbsoluteFileResult, ResultFileFormat, ValidTestCase } from './testCase.ts';
-import { getTestSets, TestSet, getAbsoluteFileResultFromSQLResult } from './testSet.ts';
+import { assertResultFilesExist, getAbsoluteFileResult, getTestSets, TestSet } from './testSet.ts';
 
 type Context = {
     queriesDirectory: string;
 };
 
 const testsets: TestSet[] = await getTestSets();
+assertResultFilesExist(testsets);
 
 console.log(
     'These are all the testsets that were identified with their corresponding LAPIS and RhyDB port numbers:',
@@ -45,30 +46,13 @@ function itShouldValidateTestCase(testCaseWrapper: ValidTestCase, context: Conte
         if (testCase.expectedStatusCode) {
             expect(response.status).to.equal(testCase.expectedStatusCode, actualResponseText);
         }
-        const expectedResponseFileResult = getAbsoluteFileResult(testCaseWrapper, context);
+        const expectedResponseFileResult = getAbsoluteFileResult(testCaseWrapper, context.queriesDirectory);
 
         const expectedResponse = await getExpectedResponseFromFile(expectedResponseFileResult);
         const actualResponse = JSON.parse(actualResponseText).data;
 
         expect(actualResponse).to.deep.equal(expectedResponse);
     });
-}
-
-function getAbsoluteFileResult(testCaseWrapper: ValidTestCase, context: Context): AbsoluteFileResult {
-    const expectedResponse = testCaseWrapper.testCase.expectedResponse;
-    switch (expectedResponse.type) {
-        case 'RelativeFileResult':
-            return {
-                type: 'AbsoluteFileResult',
-                absoluteFilePath: path.join(context.queriesDirectory, expectedResponse.relativeFilePath),
-                fileFormat: 'json',
-                decompressFile: expectedResponse.decompressFile,
-            };
-        case 'SQLResult':
-            return getAbsoluteFileResultFromSQLResult(expectedResponse, testCaseWrapper.testCaseFileName);
-        case 'AbsoluteFileResult':
-            return expectedResponse;
-    }
 }
 
 async function getExpectedResponseFromFile(result: AbsoluteFileResult): Promise<any> {
