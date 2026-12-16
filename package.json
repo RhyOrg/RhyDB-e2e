@@ -1,7 +1,7 @@
 {
-    "name": "lapis-silo-e2e",
+    "name": "rhydb-e2e",
     "version": "1.0.0",
-    "description": "Testing the LAPIS API, backed by SILO, designed for easily adding new test-cases.",
+    "description": "Testing the LAPIS API, backed by RhyDB, designed for easily adding new test-cases.",
     "scripts": {
         "pretest": "npm run dockerUp",
         "test": "npm run testRunner",

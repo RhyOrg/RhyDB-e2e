@@ -5,7 +5,7 @@ import fs from 'fs';
 export type TestSet = {
     path: string;
     lapisPort: number;
-    siloPort: number;
+    rhydbPort: number;
     testCases: ValidTestCase[];
 };
 
@@ -15,7 +15,7 @@ export async function getTestSets() {
         directories.map(async (dir, index): Promise<TestSet> => {
             const PORT_BASE: number = 8000;
             const lapisPort = PORT_BASE + index * 2;
-            const siloPort = PORT_BASE + index * 2 + 1;
+            const rhydbPort = PORT_BASE + index * 2 + 1;
 
             const queriesDir = path.join(dir, 'queries');
 
@@ -26,7 +26,7 @@ export async function getTestSets() {
                     .map(async (file) => await loadTestObject(path.join(queriesDir, file))),
             );
 
-            return { path: dir, lapisPort, siloPort, testCases };
+            return { path: dir, lapisPort, rhydbPort, testCases };
         }),
     );
 }
