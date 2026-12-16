@@ -77,7 +77,7 @@ export function getAbsoluteFileResult(testCaseWrapper: ValidTestCase, queriesDir
             return {
                 type: 'AbsoluteFileResult',
                 absoluteFilePath: path.join(queriesDirectory, expectedResponse.relativeFilePath),
-                fileFormat: 'json',
+                fileFormat: expectedResponse.fileFormat ?? 'json',
                 decompressFile: expectedResponse.decompressFile,
             };
         case 'SQLResult':

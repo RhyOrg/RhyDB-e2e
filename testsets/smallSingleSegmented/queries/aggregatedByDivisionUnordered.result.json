@@ -1,0 +1,21 @@
+[
+    { "count": 15, "division": "Solothurn" },
+    { "count": 13, "division": "Zürich" },
+    { "count": 12, "division": "Basel-Stadt" },
+    { "count": 9, "division": "Bern" },
+    { "count": 8, "division": "Basel-Land" },
+    { "count": 7, "division": "Vaud" },
+    { "count": 6, "division": "Aargau" },
+    { "count": 6, "division": "Ticino" },
+    { "count": 6, "division": "Valais" },
+    { "count": 4, "division": "Geneva" },
+    { "count": 3, "division": "Sankt Gallen" },
+    { "count": 3, "division": "Schwyz" },
+    { "count": 2, "division": null },
+    { "count": 1, "division": "Graubünden" },
+    { "count": 1, "division": "Jura" },
+    { "count": 1, "division": "Neuchâtel" },
+    { "count": 1, "division": "Obwalden" },
+    { "count": 1, "division": "Thurgau" },
+    { "count": 1, "division": "Uri" }
+]

@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { decompress } from '@mongodb-js/zstd';
 import { AbsoluteFileResult, ResultFileFormat, ValidTestCase } from './testCase.ts';
+import { expectToMatch, parseFasta } from './matcher.ts';
 import { assertResultFilesExist, getAbsoluteFileResult, getTestSets, TestSet } from './testSet.ts';
 
 type Context = {
@@ -49,9 +50,9 @@ function itShouldValidateTestCase(testCaseWrapper: ValidTestCase, context: Conte
         const expectedResponseFileResult = getAbsoluteFileResult(testCaseWrapper, context.queriesDirectory);
 
         const expectedResponse = await getExpectedResponseFromFile(expectedResponseFileResult);
-        const actualResponse = JSON.parse(actualResponseText).data;
+        const actualResponse = parseActualResponse(actualResponseText, expectedResponseFileResult.fileFormat);
 
-        expect(actualResponse).to.deep.equal(expectedResponse);
+        expectToMatch(actualResponse, expectedResponse, testCase.matchMode);
     });
 }
 
@@ -67,9 +68,19 @@ async function getExpectedResponseFromFile(result: AbsoluteFileResult): Promise<
     }
 }
 
+function parseActualResponse(responseText: string, format: ResultFileFormat): any {
+    if (format == 'fasta') {
+        return parseFasta(responseText);
+    }
+    return JSON.parse(responseText).data;
+}
+
 function parseResultFileContent(fileContent: string, format: ResultFileFormat): any {
     if (format == 'json') {
         return JSON.parse(fileContent);
+    }
+    if (format == 'fasta') {
+        return parseFasta(fileContent);
     }
 
     const lines = fileContent.split('\n').filter((line) => line.trim() !== '');

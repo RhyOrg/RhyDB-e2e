@@ -70,6 +70,15 @@ To add a new test set:
 
 The test runner will automatically detect and run tests for all test sets in the `/testsets/` directory.
 
+### Matching responses
+
+By default, the actual response must match the expected response exactly, including the order of rows. If the query does not specify an order (e.g. no `orderBy`), set `matchMode: 'unordered'` in the test case to ignore the order of the top-level rows. Each row must still occur exactly as many times as expected. Nested arrays inside a row are still compared in order.
+
+Expected result files for `RelativeFileResult` are parsed according to `fileFormat` (default `json`):
+
+- `json` / `ndjson`: compared to the `data` field of the LAPIS response
+- `fasta`: compared to the raw response body (e.g. with `Accept: text/x-fasta`). Both sides are parsed into records (header plus sequence, ignoring line wrapping). With `matchMode: 'unordered'`, the order of records is ignored, but a header always stays together with its sequence.
+
 If the added queries contain test, whose expectedResponse-body is a `sql:` statement, the test files need to be generated before running `npm test` by running `npm run generate`.
 
 Before changing the `/testsets/` directory, always call `npm run dockerDown`. After modifying the directory this command might fail to take down all currently running containers, and they need to be stopped manually.
