@@ -18,10 +18,10 @@ const test: TestCase = {
     expectedResponse: {
         type: 'SQLResult',
         sql:
-            'select metadata.accession as accession,\n' +
-            'metadata.accessionVersion as accessionVersion,\n' +
-            'metadata.dataUseTerms as dataUseTerms,\n' +
-            'metadata.dataUseTermsRestrictedUntil as dataUseTermsRestrictedUntil\n' +
+            'select accession as accession,\n' +
+            'accessionVersion as accessionVersion,\n' +
+            'dataUseTerms as dataUseTerms,\n' +
+            'dataUseTermsRestrictedUntil as dataUseTermsRestrictedUntil\n' +
             "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where dataUseTerms = 'RESTRICTED' order by accessionVersion",
     },
 };

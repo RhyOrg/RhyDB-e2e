@@ -18,9 +18,9 @@ const test: TestCase = {
     expectedResponse: {
         type: 'SQLResult',
         sql:
-            'select metadata.accession as accession,\n' +
-            'metadata.accessionVersion as accessionVersion,\n' +
-            'metadata.dataUseTerms as dataUseTerms\n' +
+            'select accession as accession,\n' +
+            'accessionVersion as accessionVersion,\n' +
+            'dataUseTerms as dataUseTerms\n' +
             "from 'testsets/ebolaZaire/data/input_file.ndjson.zst' where dataUseTerms = 'OPEN' order by accessionVersion",
     },
 };
