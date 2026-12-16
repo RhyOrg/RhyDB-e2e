@@ -5,7 +5,7 @@ import { TestSet } from './testSet.js';
 import path from 'path';
 import fs from 'fs';
 
-const PROJECT_PREFIX = 'lapis-silo-e2e-';
+const PROJECT_PREFIX = 'rhydb-e2e-';
 const LOG_DIR = 'logs';
 
 const execAsync = promisify(exec);
@@ -22,9 +22,9 @@ export function dockerComposeUp(testSet: TestSet) {
 
     const dockerComposeEnv = [
         'LAPIS_TAG=latest',
-        'SILO_TAG=latest',
+        'RHYDB_TAG=latest',
         `LAPIS_PORT=${testSet.lapisPort}`,
-        `SILO_PORT=${testSet.siloPort}`,
+        `RHYDB_PORT=${testSet.rhydbPort}`,
         `TESTSET_DATA_FOLDER=${dataDir}`,
         `TESTSET_OUTPUT_FOLDER=${outputDir}`,
     ];

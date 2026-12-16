@@ -1,10 +1,10 @@
-# LAPIS-SILO End-to-End Testing
+# RhyDB End-to-End Testing
 
-This repository contains end-to-end tests for the LAPIS API backed by SILO. It's designed to make adding new test cases easy and straightforward, while ensuring all endpoints and functionalities work as expected.
+This repository contains end-to-end tests for the LAPIS API backed by RhyDB (formerly SILO). It's designed to make adding new test cases easy and straightforward, while ensuring all endpoints and functionalities work as expected.
 
 ## Features
 
-- **Docker Integration**: Utilizes Docker Compose to manage test environments for LAPIS and SILO.
+- **Docker Integration**: Utilizes Docker Compose to manage test environments for LAPIS and RhyDB.
 - **Automated Testing**: Runs tests using Vitest to ensure all endpoints and functionalities are working as expected.
 - **Configuration Flexibility**: Configurable test sets and environments through Docker and external YAML/JSON files.
 - **Dynamic Test Set Detection**: Automatically detects and runs tests for all test sets in the `/testsets/` directory.
@@ -48,8 +48,8 @@ Modify the `database_config.yaml`, `reference_genomes.json`, and any other confi
 - `/testsets/`: Contains individual test sets. Each test set is a directory that includes:
     - `data/`: Input data for the test set
     - `queries/`: Test queries and expected responses
-    - `output/`: Output directory for SILO preprocessing
-- `docker-compose.yml`: Defines the LAPIS and SILO services
+    - `output/`: Output directory for RhyDB preprocessing
+- `docker-compose.yml`: Defines the LAPIS and RhyDB services
 - `bin/`: Scripts to be executed via `npm run`
 - `src/`: Main code for the tests
     - `src/testset.spec.ts`: Main test script that runs all queries for all test sets

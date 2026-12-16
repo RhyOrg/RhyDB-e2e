@@ -1,4 +1,4 @@
-name: LAPIS-SILO E2E Tests
+name: RhyDB E2E Tests
 on:
   workflow_dispatch:
   pull_request:
@@ -25,7 +25,7 @@ jobs:
                 test ${PIPESTATUS[0]} -eq 0
               env:
                   LAPIS_TAG: latest
-                  SILO_TAG: latest
+                  RHYDB_TAG: latest
 
             - name: Upload test results
               uses: actions/upload-artifact@v7

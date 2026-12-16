@@ -12,7 +12,7 @@ type Context = {
 const testsets: TestSet[] = await getTestSets();
 
 console.log(
-    'These are all the testsets that were identified with their corresponding LAPIS and SILO port numbers:',
+    'These are all the testsets that were identified with their corresponding LAPIS and RhyDB port numbers:',
     JSON.stringify(testsets),
 );
 
