@@ -43,6 +43,8 @@ Also, tests can be rerun without restarting all containers by calling `npm run t
 
 Modify the `database_config.yaml`, `reference_genomes.json`, and any other configuration files in the `testsets` directory according to your test requirements.
 
+The image tags default to `latest` and can be overridden with the `LAPIS_TAG` and `RHYDB_TAG` environment variables, e.g. `RHYDB_TAG=0.12.0 npm test`.
+
 ## Project Structure
 
 - `/testsets/`: Contains individual test sets. Each test set is a directory that includes:
