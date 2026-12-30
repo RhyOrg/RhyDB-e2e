@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as path from 'path';
 import * as fs from 'fs';
-import { decompress } from '@mongodb-js/zstd';
+import { zstdDecompressSync } from 'node:zlib';
 import { AbsoluteFileResult, ResultFileFormat, ValidTestCase } from './testCase.ts';
 import { expectToMatch, parseFasta } from './matcher.ts';
 import { assertResultFilesExist, getAbsoluteFileResult, getTestSets, TestSet } from './testSet.ts';
@@ -59,7 +59,7 @@ function itShouldValidateTestCase(testCaseWrapper: ValidTestCase, context: Conte
 async function getExpectedResponseFromFile(result: AbsoluteFileResult): Promise<any> {
     if (result.decompressFile) {
         const buffer: Buffer = fs.readFileSync(result.absoluteFilePath);
-        const decompressedBuffer: Buffer = await decompress(buffer);
+        const decompressedBuffer: Buffer = zstdDecompressSync(buffer);
         const responseString = decompressedBuffer.toString('utf-8');
         return parseResultFileContent(responseString, result.fileFormat);
     } else {
